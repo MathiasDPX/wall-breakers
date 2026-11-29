@@ -1,5 +1,5 @@
 prometheus-client~=0.26.0
-sentry-sdk[flask]~=2.76.0
+sentry-sdk[flask]~=3.0.1
 beautifulsoup4~=4.15.0
 python-dotenv~=1.2.4
 pre-commit~=4.7.0
