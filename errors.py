@@ -50,9 +50,9 @@ def register_error_handlers(app):
     def handle_upstream_response_exception(e):
         return error_response(502, "Bad Gateway", "The provider returned an unexpected response.")
 
-    @app.errorhandler(DataDomeCookieExpiredError)
+    @app.errorhandler(DataDomeBlockedError)
     def handle_datadome_exception(e):
-        return error_response(503, "Service Unavailable", "The service is temporarily unavailable due to an expired DataDome token.")
+        return error_response(503, "Service Unavailable", "The provider blocked the request with its DataDome anti-bot protection.")
 
     @app.errorhandler(OuestFranceDisabledException)
     def handle_ouestfrance_disabled_exception(e):

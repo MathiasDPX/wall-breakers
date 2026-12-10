@@ -1,7 +1,7 @@
 import sentry_sdk
 
 
-class DataDomeCookieExpiredError(RuntimeError):
+class DataDomeBlockedError(RuntimeError):
     pass
 
 class OuestFranceDisabledException(RuntimeError):

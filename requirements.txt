@@ -6,6 +6,7 @@ pre-commit~=4.7.0
 flask-cors~=6.0.5
 demjson3~=3.0.6
 requests~=2.34.2
+playwright~=1.65.0
 libsass~=0.23.0
 pytest~=9.2.0
 Flask~=3.1.3
