@@ -5,6 +5,11 @@ from prometheus_client import REGISTRY, CollectorRegistry, Gauge, Histogram, mul
 
 MULTIPROC_DIR = os.getenv("PROMETHEUS_MULTIPROC_DIR")
 
+# prometheus_client's multiprocess mode writes mmap files into this dir; make
+# sure it exists so the app doesn't crash on import in a fresh container.
+if MULTIPROC_DIR:
+    os.makedirs(MULTIPROC_DIR, exist_ok=True)
+
 ARTICLE_PROCESSING_TIME = Histogram("article_processing_time", "Time spent processing article", ["provider"])
 UPSTREAM_REQUEST_TIME = Histogram("upstream_request_time", "Time spent fetching article data", ["provider"])
 ARTICLE_REQUEST_COUNT = Gauge("article_request_count", "Number of article processed", ["provider"], multiprocess_mode="sum")

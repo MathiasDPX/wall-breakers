@@ -13,6 +13,7 @@
 // @match        https://*.letelegramme.fr/*
 // @match        https://*.lesechos.fr/*
 // @match        https://*.nytimes.com/athletic/*
+// @match        https://*.nytimes.com/*
 // @match        https://*.washingtonpost.com/*
 // @match        https://*.lejdd.fr/*
 // @match        https://*.lefigaro.fr/*

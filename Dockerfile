@@ -13,7 +13,12 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir gunicorn
 RUN pip install --no-cache-dir -r requirements.txt
-RUN playwright install --with-deps chromium
+# libatomic1 is needed by Playwright's bundled Node driver to start at all;
+# `--with-deps` then pulls in the rest of Chromium's system libraries.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && playwright install --with-deps chromium
 
 COPY . .
 
