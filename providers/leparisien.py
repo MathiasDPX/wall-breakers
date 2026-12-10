@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import ArticleNotFoundError, UpstreamResponseError
@@ -99,7 +99,7 @@ class LeParisienArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(
+        r = http.get(
             f"https://gateway-api.leparisien.fr/v1/contents/articles/{id}",
             timeout=30
         )

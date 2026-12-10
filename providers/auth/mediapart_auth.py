@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from secrets import token_hex
 
-import requests
+from http_client import HttpClient
 from bs4 import BeautifulSoup
 
 from providers.exceptions import (
@@ -123,8 +123,7 @@ class MediapartClient:
         self._account_path = data_path / "mediapart-account.json"
 
         self._lock = threading.Lock()
-        self._session = requests.Session()
-        self._session.headers.update(HEADERS)
+        self._session = HttpClient(headers=HEADERS).session
 
         self._failures = 0
         self._cooldown_until = 0

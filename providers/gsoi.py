@@ -1,6 +1,6 @@
 import re
 from datetime import datetime
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .common import Article, add_figure, fix_links, make_figcaption
@@ -63,7 +63,7 @@ class GSOIArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(
+        r = http.get(
             f"https://mag.gsoi.fr/articles/{id}?editor={cls.EDITION}"
         )
 

@@ -2,7 +2,7 @@ import re
 from datetime import datetime
 
 from bs4 import BeautifulSoup
-import requests
+from http_client import http
 
 from .common import Article, fix_links
 from metrics import upstream_request_timer
@@ -111,7 +111,7 @@ class RosselArticle(Article):
         headers = {
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
         }
-        response = requests.get(f"https://{cls.DOMAIN}/api/article/apps{cls.API_EXTRA}/{article_id}.json", headers=headers)
+        response = http.get(f"https://{cls.DOMAIN}/api/article/apps{cls.API_EXTRA}/{article_id}.json", headers=headers)
         response.raise_for_status()
         data = response.json()
         

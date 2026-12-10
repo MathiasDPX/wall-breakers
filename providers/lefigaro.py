@@ -4,7 +4,7 @@ import json
 import re
 from random import choice
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import ArticleNotFoundError, sentry_block_error
@@ -166,7 +166,7 @@ class FigaroArticle(Article):
         variables = json.dumps({
             "url": article_path
         })
-        r = requests.get(
+        r = http.get(
             "https://api-graphql.lefigaro.fr/graphql", params={"id": "FigaroCoreMobile_resourceByUrl_persistent_47eb9ddbda1ea9c3194af6af47800cd54a0475a6df1da0d8e5ef1770c2c240cc", "variables": variables}
         )
         
@@ -178,7 +178,7 @@ class FigaroArticle(Article):
             "videoFigaroId": video_id
         })
         
-        r = requests.get("https://api-graphql.lefigaro.fr/graphql", params={"id": "FigaroCoreMobile_videoFigaroAssets_persistent_1a65935f94d8bb8968d84332ecec012542855262532dcc3436f73ec639669368", "variables": variables})
+        r = http.get("https://api-graphql.lefigaro.fr/graphql", params={"id": "FigaroCoreMobile_videoFigaroAssets_persistent_1a65935f94d8bb8968d84332ecec012542855262532dcc3436f73ec639669368", "variables": variables})
         r.raise_for_status()
         
         return r.json()["data"]["videoFigaroAssets"]

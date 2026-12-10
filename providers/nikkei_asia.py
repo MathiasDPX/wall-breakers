@@ -5,7 +5,7 @@ import base64
 
 from bs4 import BeautifulSoup
 from flask import abort
-import requests
+from http_client import http
 
 from .common import Article, decode_id, fix_links, add_figure
 from metrics import upstream_request_timer
@@ -99,7 +99,7 @@ class NikkeiAsiaArticle(Article):
             })
         }
         
-        r = requests.get(
+        r = http.get(
             "https://asia.nikkei.com/api/__service/next_api/v1/graphql",
             params=params,
             headers={

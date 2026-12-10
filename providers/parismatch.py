@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import ArticleNotFoundError, sentry_block_error
@@ -101,7 +101,7 @@ class ParisMatchArticle(Article):
             "Authorization": "Bearer intz0VmdRbcy-Ivsx-NJA7Ld1-Y_U8HO_Jd7Ur6NXko" # mobile app api key
         }
         
-        r = requests.post("https://graphql.contentful.com/content/v1/spaces/iatfclnjf6rx/environments/master", json=query, headers=headers, timeout=30)
+        r = http.post("https://graphql.contentful.com/content/v1/spaces/iatfclnjf6rx/environments/master", json=query, headers=headers, timeout=30)
         r.raise_for_status()
 
         items = r.json()["data"]["articleCollection"]["items"]

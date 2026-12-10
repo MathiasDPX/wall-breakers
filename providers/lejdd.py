@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .common import Article, add_figure, fix_links, make_figcaption
@@ -60,7 +60,7 @@ class JDDArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(f"https://api-cms.lejdd.fr/lmn_api/v1/node/article/{id}", headers={
+        r = http.get(f"https://api-cms.lejdd.fr/lmn_api/v1/node/article/{id}", headers={
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0"
         })
         r.raise_for_status()

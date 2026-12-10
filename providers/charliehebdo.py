@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from functools import lru_cache
 from bs4 import BeautifulSoup
 
@@ -28,7 +28,7 @@ class CharlieHebdoArticle(Article):
         
         try:
             media_data_url = data["_links"]["wp:featuredmedia"][0]["href"]
-            r = requests.get(media_data_url)
+            r = http.get(media_data_url)
             r.raise_for_status()
             media_data = r.json()
             media = media_data["source_url"]
@@ -68,7 +68,7 @@ class CharlieHebdoArticle(Article):
         if _URL_PATTERN.search(url) is None:
             return None
         
-        r = requests.get(url)
+        r = http.get(url)
         r.raise_for_status()
         article_id = _ID_PATTERN.search(r.content.decode())
         if article_id is None:
@@ -79,7 +79,7 @@ class CharlieHebdoArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(f"https://charliehebdo.fr/wp-json/wp/v2/posts/{id}?appkey=JeSuisCharlie2023")
+        r = http.get(f"https://charliehebdo.fr/wp-json/wp/v2/posts/{id}?appkey=JeSuisCharlie2023")
         r.raise_for_status()
         
         return r.json()

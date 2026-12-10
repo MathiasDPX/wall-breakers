@@ -1,7 +1,7 @@
 import json
 import re
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .common import Article, add_figure, fix_links, make_figcaption
@@ -71,7 +71,7 @@ class TheAthleticArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(f"https://www.nytimes.com/athletic/{id}")
+        r = http.get(f"https://www.nytimes.com/athletic/{id}")
         r.raise_for_status()
         content = r.text
         

@@ -1,6 +1,6 @@
 import re
 
-import requests
+from http_client import http
 
 from .common import Article, add_figure
 from metrics import upstream_request_timer
@@ -57,7 +57,7 @@ class CapitalArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(
+        r = http.get(
             f"https://api.beyondwords.io/v1/projects/47343/player/by_source_id/{id}?words=true",
             timeout=30
         )

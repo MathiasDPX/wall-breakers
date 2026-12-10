@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 from html import escape
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import sentry_block_error
@@ -52,7 +52,7 @@ def _build_block(block, references):
     elif typename == "video":
         ref = references[block["data"]["referenceIndex"]]
         
-        r = requests.get("https://next-media-api.ft.com/v1/" + ref["id"])
+        r = http.get("https://next-media-api.ft.com/v1/" + ref["id"])
         r.raise_for_status()
         return _add_video(r.json())
     elif typename == "clip-set":
@@ -275,7 +275,7 @@ class FinancialTimesArticle(Article):
             "User-Agent": "Mozilla/5.0 (Linux; Android 14; OXF-AN10 Build/UQ1A.240205.07131809; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.82 Mobile Safari/537.36 ft-app-android/2.297.0-snapshot.86.13390707531003.9209+5a63db4 fruitcake/2142297000 2.297.0-snapshot.86.13390707531003.9209+5a63db4 (640/640dpi ; 1440x2560 ; Build/UQ1A.240205.07131809 ; handset ; model: OXF-AN10 Build/UQ1A.240205.07131809 ; AndroidVersion: Android 14 ; manufacturer: Honor) sencha"
         }
         
-        r = requests.get(
+        r = http.get(
             f"https://app-api.ft.com/__content/v6/article/{id}?useVanities=false",
             headers=headers
         )

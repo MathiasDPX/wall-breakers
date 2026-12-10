@@ -4,7 +4,7 @@ import re
 from html import escape
 from urllib.parse import unquote, urljoin
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .common import Article, decode_id, fix_links
@@ -147,7 +147,7 @@ class TeleramaArticle(Article):
     @upstream_request_timer
     def get_data(cls, id):
         article_path = decode_id(id)
-        r = requests.get(
+        r = http.get(
             "https://apps.telerama.fr/tlr/v1/premium-android-phone/element",
             params={"id": article_path}
         )

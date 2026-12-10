@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from flask import abort
 from bs4 import BeautifulSoup
 
@@ -108,7 +108,7 @@ class EquipeVideoArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(f"https://dwh.lequipe.fr/api/video/media/{id}?version=2.1&platform=android")
+        r = http.get(f"https://dwh.lequipe.fr/api/video/media/{id}?version=2.1&platform=android")
 
         r.raise_for_status()
         return r.json()

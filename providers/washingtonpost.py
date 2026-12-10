@@ -3,7 +3,7 @@ import re
 from urllib.parse import urlparse, urlunparse
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import sentry_block_error
@@ -157,7 +157,7 @@ class WashingtonPostArticle(Article):
     @upstream_request_timer
     def get_data(cls, id):
         article_path = decode_id(id)
-        r = requests.get("https://rainbowapi-a.wpdigital.net/rainbow-data-service/rainbow/content-by-url.json", params={"url": article_path+"&platform=iphoneclassic&followLinks=false"}, timeout=30)
+        r = http.get("https://rainbowapi-a.wpdigital.net/rainbow-data-service/rainbow/content-by-url.json", params={"url": article_path+"&platform=iphoneclassic&followLinks=false"}, timeout=30)
         
         r.raise_for_status()
         return r.json()

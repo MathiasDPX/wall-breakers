@@ -7,7 +7,7 @@ import time
 from hashlib import sha256
 from pathlib import Path
 
-import requests
+from http_client import HttpClient
 
 from providers.exceptions import (
     SocialterMissingSubscriptionException,
@@ -123,7 +123,7 @@ class SocialterClient:
             target=self._auto_refresh_loop,
             daemon=True,
         )
-        self._session = requests.Session()
+        self._session = HttpClient().session
 
         self._failures = 0
         self._cooldown_until = 0

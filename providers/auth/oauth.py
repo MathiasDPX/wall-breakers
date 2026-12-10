@@ -5,7 +5,7 @@ import time
 from hashlib import sha256
 from pathlib import Path
 
-import requests
+from http_client import http
 
 
 class OAuthClient:
@@ -54,7 +54,7 @@ class OAuthClient:
 
     def refresh(self):
         with self._lock:
-            r = requests.post(
+            r = http.post(
                 self.token_url,
                 data={
                     "grant_type": "refresh_token",
@@ -83,9 +83,10 @@ class OAuthClient:
 
     def request(self, method: str, url: str, retry=True, **kwargs):
         headers = kwargs.pop("headers", {})
-        response = requests.request(
+        response = http.request(
             method,
             url,
+            raise_for_status=False,
             headers=self._headers(**headers),
             **kwargs,
         )

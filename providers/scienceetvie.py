@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup, NavigableString
 
 from .common import Article, add_figure, fix_links
@@ -110,7 +110,7 @@ class ScienceEtVieArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(f"https://www.science-et-vie.com/wp-json/wp/v2/posts/{id}", headers={
+        r = http.get(f"https://www.science-et-vie.com/wp-json/wp/v2/posts/{id}", headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
         })
         r.raise_for_status()

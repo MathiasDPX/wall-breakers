@@ -3,7 +3,7 @@ import re
 from html import escape
 
 import demjson3
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import DataDomeCookieExpiredError, sentry_block_error
@@ -201,8 +201,11 @@ class NYTimesArticle(Article):
     @upstream_request_timer
     def get_data(cls, id):
         article_path = decode_id(id)
-        r = requests.get(
-            f"https://www.nytimes.com{article_path}", headers=_HEADERS, cookies=_COOKIES
+        r = http.get(
+            f"https://www.nytimes.com{article_path}",
+            headers=_HEADERS,
+            cookies=_COOKIES,
+            raise_for_status=False,
         )
         if r.status_code == 403:
             raise DataDomeCookieExpiredError("The New York Times DataDome cookie has expired")

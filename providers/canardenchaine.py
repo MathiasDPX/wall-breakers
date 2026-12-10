@@ -3,7 +3,7 @@ import base64
 from random import randint
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 from flask import redirect
 
@@ -79,7 +79,7 @@ class CanardEnchaineArticle(Article):
     @upstream_request_timer
     def get_data(cls, id):
         article_path = decode_id(id)
-        r = requests.get("https://www.lecanardenchaine.fr"+article_path, headers={
+        r = http.get("https://www.lecanardenchaine.fr"+article_path, headers={
             "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
             "X-Forwarded-For": "66.249.66.1"
         })

@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import sentry_block_error
@@ -26,7 +26,7 @@ def get_audio_url(article_url):
         "url": article_url,
     }
 
-    r = requests.post(
+    r = http.post(
         "https://api.podle.io/v1/player/read",
         json=data,
         headers={
@@ -182,7 +182,7 @@ class LiberationArticle(Article):
             "website": "liberation",
             "_id": id,
         }
-        r = requests.get(
+        r = http.get(
             "https://arc.api.liberation.fr/content/v4/", headers=_HEADERS, params=params
         )
         r.raise_for_status()

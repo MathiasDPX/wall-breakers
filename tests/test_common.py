@@ -2,7 +2,7 @@ from base64 import b64encode
 import os
 
 import pytest
-import requests
+from http_client import http
 
 from providers.common import get_article_from_url
 from providers.registry import *
@@ -296,7 +296,7 @@ def test_favicon(cls):
         headers = {
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0"
         }
-        r = requests.get(cls.FAVICON, headers=headers, timeout=5)
+        r = http.get(cls.FAVICON, headers=headers, timeout=5)
         assert r.status_code == 200
         
     assert True

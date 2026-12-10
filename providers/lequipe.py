@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 from html import escape
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 from flask import abort
 
@@ -222,7 +222,7 @@ class EquipeArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get("https://dwh.lequipe.fr/api/v9/efr/news/" + id)
+        r = http.get("https://dwh.lequipe.fr/api/v9/efr/news/" + id)
 
         r.raise_for_status()
         return r.json()

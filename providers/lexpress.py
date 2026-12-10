@@ -1,7 +1,7 @@
 import re
 
 from datetime import datetime
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .exceptions import sentry_block_error
@@ -88,7 +88,7 @@ class ExpressArticle(Article):
     @upstream_request_timer
     def get_data(cls, id):
         # Using Android app api key
-        r = requests.get(
+        r = http.get(
             f"https://www.lexpress.fr/arc/outboundfeeds/mobile/v1/article/{id}/?token=354e2674f3f34fcc9886d55fd8602a2b"
         )
         r.raise_for_status()

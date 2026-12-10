@@ -4,7 +4,7 @@ from datetime import datetime
 from functools import lru_cache
 
 from bs4 import BeautifulSoup
-import requests
+from http_client import http
 
 from .exceptions import ArticleNotFoundError, sentry_block_error
 from .common import Article, add_figure, fix_links
@@ -112,7 +112,7 @@ class SCMPArticle(Article):
                 }
             }, separators=(",", ":"))
         }
-        r = requests.get(url, params=params, headers=_HEADERS, timeout=30)
+        r = http.get(url, params=params, headers=_HEADERS, timeout=30)
         r.raise_for_status()
 
         for edge in r.json()["data"]["articleSearch"]["edges"]:
@@ -152,7 +152,7 @@ class SCMPArticle(Article):
                 }
             }, separators=(",", ":"))
         }
-        r = requests.get(url, params=params, headers=_HEADERS)
+        r = http.get(url, params=params, headers=_HEADERS)
         r.raise_for_status()
 
         content = r.json()["data"]["content"]

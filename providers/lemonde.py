@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .common import Article, add_figure, fix_links
@@ -120,11 +120,11 @@ class LeMondeArticle(Article):
     @upstream_request_timer
     def get_data(cls, id):
         if id.endswith("_en"):
-            r = requests.get(
+            r = http.get(
                 f"https://apps.lemonde.fr/aec/v1/en/premium-ios-tablet/article/{id[:-3]}"
             )
         else:
-            r = requests.get(
+            r = http.get(
                 f"https://apps.lemonde.fr/aec/v1/premium-ios-tablet/article/{id}"
             )
 

@@ -4,7 +4,7 @@ from functools import lru_cache
 from urllib.parse import urlparse
 
 from flask import abort
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 
 from .common import Article, add_figure, fix_links
@@ -93,7 +93,7 @@ class EbraArticle(Article):
         if _PATH_PATTERN.fullmatch(parsed.path) is None:
             return None
         
-        r = requests.get(url)
+        r = http.get(url)
         r.raise_for_status()
         article_id = _ID_PATTERN.search(r.content.decode())
         
@@ -105,7 +105,7 @@ class EbraArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, article_id: str):
-        content_response = requests.get(f"https://{cls.DOMAIN}/services/grdc/detail?key={article_id}")
+        content_response = http.get(f"https://{cls.DOMAIN}/services/grdc/detail?key={article_id}")
         content_response.raise_for_status()
 
         # Unknown articles come with a null body
@@ -124,7 +124,7 @@ class EbraArticle(Article):
         
         url = re.sub(r"%252f", "%2F", url, flags=re.IGNORECASE)
         
-        metadata_response = requests.get(
+        metadata_response = http.get(
             f"https://{cls.DOMAIN}/app_mobile/grdc/detail"
             + "?url=" + url + "&_media=AN&app=" + cls.APP
         )

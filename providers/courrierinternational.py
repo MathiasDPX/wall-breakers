@@ -2,9 +2,9 @@ import re
 from urllib.parse import unquote
 from datetime import datetime
 
-import requests
 from bs4 import BeautifulSoup
 
+from http_client import http
 from .common import Article, fix_links
 from metrics import upstream_request_timer
 
@@ -125,7 +125,7 @@ class CourrierInternationalArticle(Article):
     @classmethod
     @upstream_request_timer
     def get_data(cls, id):
-        r = requests.get(
+        r = http.get(
             f"https://apps.courrierinternational.com/cri/v1/premium-android-tablet/article?id={id}"
         )
         r.raise_for_status()

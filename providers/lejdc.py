@@ -1,6 +1,6 @@
 import re
 from datetime import datetime
-import requests
+from http_client import http
 from bs4 import BeautifulSoup
 from flask import abort
 
@@ -120,7 +120,7 @@ class JDCArticle(Article):
             "extensions": '{"persistedQuery":{"version":1,"sha256Hash":"fbc4a34e868e9079006dc3bbd132c501dbd2241849ab394e5d2408cacf0584ec"}}',
         }
         
-        r = requests.get(
+        r = http.get(
             "https://www.lejdc.fr/graphql",
             headers={"Content-Type": "application/json"},
             params=params
