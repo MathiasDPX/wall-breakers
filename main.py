@@ -7,7 +7,7 @@ load_dotenv()
 
 import sass
 import sentry_sdk
-from flask import Flask, abort, render_template, send_file, Response
+from flask import Flask, abort, render_template, request, send_file, Response
 from flask_cors import CORS
 from sentry_sdk.integrations.flask import FlaskIntegration
 from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
@@ -35,6 +35,13 @@ CORS(app)
 register_error_handlers(app)
 app.register_blueprint(api_bp)
 sass.compile(dirname=("./static/scss/", "./static/css"))
+
+
+@app.before_request
+def block_meta_webindexer():
+    user_agent = request.headers.get("User-Agent", "")
+    if "meta-webindexer" in user_agent.lower():
+        return Response(status=403)
 
 @app.context_processor
 def inject_context():
