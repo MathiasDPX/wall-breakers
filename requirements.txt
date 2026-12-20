@@ -1,4 +1,4 @@
-prometheus-client~=0.26.0
+prometheus-client~=0.27.0
 sentry-sdk[flask]~=2.76.0
 beautifulsoup4~=4.15.0
 python-dotenv~=1.2.4
