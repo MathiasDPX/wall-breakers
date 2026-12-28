@@ -13,6 +13,12 @@ from metrics import upstream_request_timer
 
 _URL_ID_PATTERN = re.compile(r"(https:\/\/.+\.lefigaro\.fr\/.+-\d{8})")
 
+# The GraphQL API silently returns `null` without the app headers
+_GRAPHQL_HEADERS = {
+    "X-Figaro-App-Name": "LeFigaro.fr - Android",
+    "X-Figaro-App-Version": "6.3.4",
+}
+
 
 def _sanitize_html(html):
     soup = BeautifulSoup(html, features="html.parser")
@@ -167,7 +173,9 @@ class FigaroArticle(Article):
             "url": article_path
         })
         r = http.get(
-            "https://api-graphql.lefigaro.fr/graphql", params={"id": "FigaroCoreMobile_resourceByUrl_persistent_47eb9ddbda1ea9c3194af6af47800cd54a0475a6df1da0d8e5ef1770c2c240cc", "variables": variables}
+            "https://api-graphql.lefigaro.fr/graphql",
+            params={"id": "FigaroCoreMobile_resourceByUrl_persistent_4ceaa8a451063cb97e6f3c82891cb90bc8a6595f60749a19c479004d0f9899b0", "variables": variables},
+            headers=_GRAPHQL_HEADERS,
         )
         
         r.raise_for_status()
@@ -178,7 +186,11 @@ class FigaroArticle(Article):
             "videoFigaroId": video_id
         })
         
-        r = http.get("https://api-graphql.lefigaro.fr/graphql", params={"id": "FigaroCoreMobile_videoFigaroAssets_persistent_1a65935f94d8bb8968d84332ecec012542855262532dcc3436f73ec639669368", "variables": variables})
+        r = http.get(
+            "https://api-graphql.lefigaro.fr/graphql",
+            params={"id": "FigaroCoreMobile_videoFigaroAssets_persistent_1a65935f94d8bb8968d84332ecec012542855262532dcc3436f73ec639669368", "variables": variables},
+            headers=_GRAPHQL_HEADERS,
+        )
         r.raise_for_status()
         
         return r.json()["data"]["videoFigaroAssets"]

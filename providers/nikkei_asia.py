@@ -103,7 +103,8 @@ class NikkeiAsiaArticle(Article):
             "https://asia.nikkei.com/api/__service/next_api/v1/graphql",
             params=params,
             headers={
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "User-Agent": "nikkeiasia-Android/8a14774d3a9cb8f25eaae58f4c4e4f3e.190a77cb4372f663698dadad4730acd8 (Android/14;PHW110)"
             }
         )
         
