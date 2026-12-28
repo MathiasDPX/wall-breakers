@@ -320,6 +320,8 @@ components:
           title: Washington Post
         - const: "cap"
           title: Capital
+        - const: "atl"
+          title: The Atlantic
 
     ProviderRef:
       type: object

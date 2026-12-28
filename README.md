@@ -42,6 +42,7 @@
 - [EBRA Médias](https://www.ebra.fr/ebra-medias)
 - [Science et Vie](https://www.science-et-vie.com/)
 - [Capital](https://www.capital.bg/)
+- [The Atlantic](https://www.theatlantic.com/ideas/2026/12/ai-regulation-shoppers-consumer-protections/689935/)
 <!-- - [The Athletic](https://www.nytimes.com/athletic/)-->
 </details>
 

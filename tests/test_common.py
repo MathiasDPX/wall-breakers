@@ -224,6 +224,11 @@ ARTICLES = [
         CapitalArticle,
         "https://www.capital.bg/politika_i_ikonomika/bulgaria/2026/11/24/4983801_koaliciiata_zad_prevrata_sreshtu_blagomir_kocev/",
         "4983801"
+    ),
+    (
+        TheAtlanticArticle,
+        "https://www.theatlantic.com/ideas/2026/12/ai-regulation-shoppers-consumer-protections/689935/",
+        "689935"
     )
 ]
 

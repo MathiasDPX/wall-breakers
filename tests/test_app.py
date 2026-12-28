@@ -20,7 +20,7 @@ URLS = [
     "https://www.letelegramme.fr/finistere/landerneau-29800/a-landerneau-une-journee-pour-celebrer-la-culture-bretonne-le-25-juillet-avec-fest-e-landerne-7086034.php",
     "https://www.lesechos.fr/monde/etats-unis/lespagne-gagne-la-coupe-du-monde-de-foot-et-la-fifa-empoche-un-pactole-2243070",
     #"https://www.nytimes.com/athletic/7444334/2026/07/16/gianni-infantino-fifa-president-future/", # disabled cuz they added a captcha
-    "https://www.nytimes.com/2026/07/25/opinion/boy-scouts-girls-gender.html",
+    #"https://www.nytimes.com/2026/07/25/opinion/boy-scouts-girls-gender.html",
     "https://www.washingtonpost.com/opinions/2026/07/26/christopher-nolan-odyssey-shows-cost-online-rage/",
     "https://www.lejdd.fr/culture/expositions-la-france-au-fil-de-lart-179928",
     "https://sante.lefigaro.fr/psychologie/complice-d-un-systeme-monstrueux-hans-asperger-le-psychiatre-qui-triait-les-enfants-pour-le-reich-20260728",
@@ -48,6 +48,7 @@ URLS = [
     "https://www.lemonde.fr/en/france/article/2026/10/02/high-school-student-protests-spread-across-france-as-tensions-escalate_6758168_7.html",
     "https://www.socialter.fr/article/christophe-cassou-pourquoi-il-faut-politiser-les-canicules-climat-ete-rassurisme-adaptation",
     "https://www.capital.bg/politika_i_ikonomika/bulgaria/2026/11/24/4983801_koaliciiata_zad_prevrata_sreshtu_blagomir_kocev/",
+    "https://www.theatlantic.com/ideas/2026/12/ai-regulation-shoppers-consumer-protections/689935/",
     
     # Groupe Rossel
     "https://www.lavoixdunord.fr/1743127/article/2026-10-04/il-faut-compter-deux-heures-pour-faire-nos-courses-mais-au-moins-fait-des",

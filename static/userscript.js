@@ -60,6 +60,7 @@
 // @match        https://*.liberation-champagne.fr/*
 // @match        https://*.lunion.fr/*
 // @match        https://*.capital.bg/*
+// @match        https://*.theatlantic.com/*
 // ==/UserScript==
 
 const BASE_URL = "https://news.mathiasd.fr";

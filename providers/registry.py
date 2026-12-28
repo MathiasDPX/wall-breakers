@@ -33,6 +33,7 @@ from .lequipe_video import EquipeVideoArticle
 from .socialter import SocialterArticle
 from .rossel import VDNArticle, LeMessagerArticle, LeSoirArticle, NordLittArticle, ParisNormandieArticle, SudInfoArticle, CourrierPicardArticle, AisneNouvelleArticle, ArdennaisArticle, EstEclairArticle, LibChampagneArticle, UnionArticle
 from .capital import CapitalArticle
+from .theatlantic import TheAtlanticArticle
 
 PROVIDERS:list[Article] = [
     LeParisienArticle,
@@ -87,7 +88,8 @@ PROVIDERS:list[Article] = [
     EstEclairArticle,
     LibChampagneArticle,
     UnionArticle,
-    CapitalArticle
+    CapitalArticle,
+    TheAtlanticArticle
 ]
 
 ARTICLES:dict[str, Article] = {provider.SLUG: provider for provider in PROVIDERS}
